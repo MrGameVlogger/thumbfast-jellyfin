@@ -5,6 +5,33 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-16
+
+### Added
+- `curl` and `ffmpeg` are now resolved at startup by probing the install
+  locations of every major OS and package manager, instead of ffmpeg checking
+  three macOS Homebrew paths and curl relying on PATH alone. Unix-like systems
+  cover Homebrew (Apple Silicon and Intel), MacPorts, Nix (NixOS, nix-darwin
+  and the user profile), Snap, NetBSD pkgsrc, `/opt/ffmpeg/bin` and `/usr/bin`.
+  Windows covers winget, Scoop, Chocolatey in both machine and user scope, the
+  ffmpeg build installers, `C:\ffmpeg\bin` and `System32`
+- `ffmpeg_path` and `curl_path` options in `thumbfast.conf` for installs the
+  probes do not reach. They win over the probe and their paths are expanded, so
+  `~~/` and friends work, matching how `cacert` already behaved
+
+### Changed
+- curl is no longer assumed to live at `/usr/bin/curl`. Windows ships
+  `curl.exe` in `System32` and Linux may have no curl at all, so both cases now
+  resolve the same way ffmpeg does
+- The script header requirements now describe the probing instead of naming a
+  single hardcoded path
+
+### Fixed
+- ffmpeg was never found on Windows or on any Linux install outside `/usr/bin`.
+  `find_ffmpeg()` probed only `/opt/homebrew/bin`, `/usr/local/bin` and
+  `/usr/bin`, so those systems always fell through to PATH regardless of where
+  ffmpeg was installed
+
 ## [1.2.1] - 2026-11-17
 
 ### Changed

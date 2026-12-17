@@ -14,7 +14,10 @@
 ## Dependencies
 - `curl`: for API requests to the Jellyfin server
 - `ffmpeg`: for converting Trickplay tiles to BGRA format
-- Both must be accessible (found at startup via common paths)
+- Both are resolved at startup by `find_binary`, which probes the common
+  install locations per OS (Homebrew, MacPorts, Nix, Snap, pkgsrc, `/usr/bin`;
+  winget, Scoop, Chocolatey, `C:\ffmpeg\bin`, `System32`) and then falls back
+  to PATH. `curl_path` and `ffmpeg_path` in `thumbfast.conf` override the probe
 
 ## How it works
 1. On file load, detects Jellyfin streams by URL pattern (`/Videos/{id}/stream` with `ApiKey=`/`api_key=`)
@@ -29,7 +32,8 @@
    (`user-data/osc/draw-preview`, including the ASS border decoration)
 
 ## Important notes
-- Uses `run_subprocess` helper for macOS PATH compatibility (ffmpeg resolved at startup from common paths, Homebrew first)
+- Uses `run_subprocess` helper for macOS PATH compatibility (curl and ffmpeg
+  resolved at startup by `find_binary`, common install locations first)
 - Server base URL is the stream URL prefix before `/Videos/`. It works for root-hosted (`http://host:8096`) and subpath (`http://host/jellyfin`) servers
 - User lookup uses `/Users/Me` (works for non-admin/multi-user servers), falling back to `/Users`
 - Tile downloads and ffmpeg conversions run asynchronously; a process-global load generation cancels in-flight work on file change (never per-instance, since a fresh mpv would collide with mapped files of the previous generation)
@@ -50,7 +54,8 @@
 - Local modifications: Jellyfin Trickplay support (the Trickplay section) plus
   its async pipeline, strip cache, and hardening; OSC Preview API support
   (`user-data/osc/draw-preview` + display-size override in the draw paths);
-  TLS options (`tls_verify`/`cacert`); decode-worker option-name version probe.
+  TLS options (`tls_verify`/`cacert`); decode-worker option-name version probe;
+  cross-platform curl/ffmpeg discovery (`find_binary`, `curl_path`/`ffmpeg_path`).
   The worker's demuxer args are otherwise upstream's, unchanged
 
 ## Releases
