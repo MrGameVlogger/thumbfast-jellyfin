@@ -22,9 +22,13 @@ A drop-in replacement for [thumbfast](https://github.com/po5/thumbfast) that fet
 
 - [mpv](https://mpv.io/) v0.38.0 or later
 - [curl](https://curl.se/) (usually pre-installed on most systems)
-- [ffmpeg](https://ffmpeg.org/) (must be in PATH)
+- [ffmpeg](https://ffmpeg.org/)
 - Jellyfin server with Trickplay enabled
 - Any thumbfast-compatible OSC (see UI support below)
+
+`curl` and `ffmpeg` are resolved at startup. The script probes the install
+locations for your OS, then falls back to PATH. Set `curl_path` or
+`ffmpeg_path` in `thumbfast.conf` if yours lives somewhere unusual.
 
 ## Installation
 
@@ -230,19 +234,24 @@ The script automatically calculates dimensions based on:
 
 ### ffmpeg not found
 
-Ensure ffmpeg is installed and accessible in your PATH:
+The script probes the common install locations before falling back to PATH:
+Homebrew, MacPorts, Nix and Snap on Unix-like systems, and winget, Scoop,
+Chocolatey and `C:\ffmpeg\bin` on Windows. If it still fails, install ffmpeg
+or point `ffmpeg_path` in `thumbfast.conf` at the executable.
 
 - **Linux:** `sudo apt install ffmpeg` or `sudo dnf install ffmpeg`
 - **macOS:** `brew install ffmpeg`
-- **Windows:** Download from [ffmpeg.org](https://ffmpeg.org/) and add to PATH
+- **Windows:** `winget install Gyan.FFmpeg`, or download from [ffmpeg.org](https://ffmpeg.org/)
 
 ### curl not found
 
-curl is included by default on most systems. If missing:
+curl is included by default on most systems, and the script probes the same
+install locations as for ffmpeg. If it still fails, install curl or point
+`curl_path` in `thumbfast.conf` at the executable.
 
 - **Linux:** `sudo apt install curl` or `sudo dnf install curl`
 - **macOS:** `xcode-select --install`
-- **Windows:** Included in Windows 10+
+- **Windows:** Included in Windows 10 1803 and later, at `C:\Windows\System32\curl.exe`
 
 ### Self-signed HTTPS servers (TLS errors)
 
