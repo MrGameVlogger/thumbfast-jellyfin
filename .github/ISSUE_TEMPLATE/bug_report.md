@@ -1,9 +1,9 @@
 ---
 name: Bug Report
 about: Report a bug or issue
-title: ''
+title: ""
 labels: bug
-assignees: ''
+assignees: ""
 ---
 
 **Describe the bug**
@@ -11,6 +11,7 @@ A clear and concise description of what the bug is.
 
 **To reproduce**
 Steps to reproduce the behavior:
+
 1. Go to '...'
 2. Hover over the seekbar
 3. See error
@@ -22,6 +23,7 @@ A clear and concise description of what you expected to happen.
 If applicable, add screenshots to help explain your problem.
 
 **Environment**
+
 - OS: [e.g. macOS 14, Ubuntu 22.04, Windows 11]
 - mpv version: [e.g. 0.38.0]
 - OSC: [e.g. ModernX, uosc]
@@ -29,6 +31,7 @@ If applicable, add screenshots to help explain your problem.
 
 **mpv log**
 If applicable, paste relevant log output:
+
 ```
 ~/.config/mpv/mpv.log
 ```
