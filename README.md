@@ -43,6 +43,7 @@ cp ~/.config/mpv/scripts/thumbfast.lua ~/.config/mpv/scripts/thumbfast-upstream.
 Download `thumbfast-jellyfin.lua` and place it in your mpv scripts directory as `thumbfast.lua`.
 
 **Default locations:**
+
 - Linux/macOS: `~/.config/mpv/scripts/`
 - Windows: `%APPDATA%\mpv\scripts\`
 
@@ -51,6 +52,7 @@ Download `thumbfast-jellyfin.lua` and place it in your mpv scripts directory as 
 Copy `thumbfast.conf` to your mpv script-opts directory.
 
 **Default locations:**
+
 - Linux/macOS: `~/.config/mpv/script-opts/`
 - Windows: `%APPDATA%\mpv\script-opts\`
 
@@ -170,25 +172,25 @@ cacert=
 
 ### Option details
 
-| Option | Default | Description |
-|--------|---------|-------------|
-| `socket` | auto | Socket path for IPC communication |
-| `thumbnail` | auto | Path for temporary thumbnail file |
-| `max_height` | 225 | Maximum thumbnail height (scaled by HiDPI) |
-| `max_width` | 400 | Maximum thumbnail width (scaled by HiDPI) |
-| `scale_factor` | 1 | Display scale factor (lower quality than increasing max dimensions) |
-| `tone_mapping` | auto | Tone-mapping for HDR content (`no` to disable) |
-| `overlay_id` | 42 | Overlay ID for thumbnails |
-| `spawn_first` | yes | Spawn thumbnailer on file load |
-| `quit_after_inactivity` | 0 | Seconds before closing thumbnailer (0 = disabled) |
-| `network` | yes | Enable for network streams |
-| `audio` | no | Enable for audio files |
-| `hwdec` | yes | Enable hardware decoding |
-| `direct_io` | no | Windows: direct pipe writing (requires LuaJIT) |
-| `mpv_path` | mpv | Path to mpv executable |
-| `cache_max_mb` | 2048 | Cache limit for Trickplay strips (oldest evicted first) |
-| `tls_verify` | yes | Verify TLS certificates (set `no` for self-signed servers) |
-| `cacert` | *(empty)* | Custom CA certificate/bundle path (alternative to `tls_verify=no`) |
+| Option                  | Default   | Description                                                         |
+| ----------------------- | --------- | ------------------------------------------------------------------- |
+| `socket`                | auto      | Socket path for IPC communication                                   |
+| `thumbnail`             | auto      | Path for temporary thumbnail file                                   |
+| `max_height`            | 225       | Maximum thumbnail height (scaled by HiDPI)                          |
+| `max_width`             | 400       | Maximum thumbnail width (scaled by HiDPI)                           |
+| `scale_factor`          | 1         | Display scale factor (lower quality than increasing max dimensions) |
+| `tone_mapping`          | auto      | Tone-mapping for HDR content (`no` to disable)                      |
+| `overlay_id`            | 42        | Overlay ID for thumbnails                                           |
+| `spawn_first`           | yes       | Spawn thumbnailer on file load                                      |
+| `quit_after_inactivity` | 0         | Seconds before closing thumbnailer (0 = disabled)                   |
+| `network`               | yes       | Enable for network streams                                          |
+| `audio`                 | no        | Enable for audio files                                              |
+| `hwdec`                 | yes       | Enable hardware decoding                                            |
+| `direct_io`             | no        | Windows: direct pipe writing (requires LuaJIT)                      |
+| `mpv_path`              | mpv       | Path to mpv executable                                              |
+| `cache_max_mb`          | 2048      | Cache limit for Trickplay strips (oldest evicted first)             |
+| `tls_verify`            | yes       | Verify TLS certificates (set `no` for self-signed servers)          |
+| `cacert`                | _(empty)_ | Custom CA certificate/bundle path (alternative to `tls_verify=no`)  |
 
 ## Jellyfin setup
 
@@ -228,6 +230,7 @@ cacert=
 ### Wrong dimensions
 
 The script automatically calculates dimensions based on:
+
 - `max_width` and `max_height` from `thumbfast.conf`
 - Display HiDPI scale factor
 - Original Trickplay tile aspect ratio
@@ -338,13 +341,13 @@ when using this API.
 
 ## Differences from upstream
 
-| Feature | thumbfast | thumbfast-jellyfin |
-|---------|-----------|-------------------|
-| Local thumbnail generation | ✅ | ✅ (fallback) |
-| Jellyfin Trickplay support | ❌ | ✅ |
-| HiDPI-aware dimensions | ✅ | ✅ |
-| Aspect ratio preservation | N/A | ✅ |
-| Network stream support | Optional (config) | Automatic |
+| Feature                    | thumbfast         | thumbfast-jellyfin |
+| -------------------------- | ----------------- | ------------------ |
+| Local thumbnail generation | ✅                | ✅ (fallback)      |
+| Jellyfin Trickplay support | ❌                | ✅                 |
+| HiDPI-aware dimensions     | ✅                | ✅                 |
+| Aspect ratio preservation  | N/A               | ✅                 |
+| Network stream support     | Optional (config) | Automatic          |
 
 ## License
 

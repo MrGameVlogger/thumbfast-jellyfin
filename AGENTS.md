@@ -1,17 +1,20 @@
 # thumbfast-jellyfin
 
 ## Project
+
 - Drop-in replacement for thumbfast with Jellyfin Trickplay support
 - Based on thumbfast by po5: https://github.com/po5/thumbfast
 - License: MPL-2.0 (same as upstream)
 
 ## Key files
+
 - `thumbfast-jellyfin.lua`: main script
 - `thumbfast.conf`: default config for Jellyfin users
 - `CHANGELOG.md`: version history
 - `CONTRIBUTING.md`: contribution guidelines
 
 ## Dependencies
+
 - `curl`: for API requests to the Jellyfin server
 - `ffmpeg`: for converting Trickplay tiles to BGRA format
 - Both are resolved at startup by `find_binary`, which probes the common
@@ -20,6 +23,7 @@
   to PATH. `curl_path` and `ffmpeg_path` in `thumbfast.conf` override the probe
 
 ## How it works
+
 1. On file load, detects Jellyfin streams by URL pattern (`/Videos/{id}/stream` with `ApiKey=`/`api_key=`)
 2. Fetches Trickplay metadata from the Jellyfin API (`/Users/Me` then `/Users/{id}/Items/{id}`). `/Users` is only the legacy fallback: it returns every user to any caller, so `users[1]` can be the wrong one
 3. Parses both Trickplay dictionary shapes: Jellyfin 12+ sends `{itemId: {width: info}}`, ≤10.9 sends `{width: [info]}`. The nested shape silently yielded "No Trickplay data" for every item until v1.1.3
@@ -32,6 +36,7 @@
    (`user-data/osc/draw-preview`, including the ASS border decoration)
 
 ## Important notes
+
 - Uses `run_subprocess` helper for macOS PATH compatibility (curl and ffmpeg
   resolved at startup by `find_binary`, common install locations first)
 - Server base URL is the stream URL prefix before `/Videos/`. It works for root-hosted (`http://host:8096`) and subpath (`http://host/jellyfin`) servers
@@ -49,6 +54,7 @@
   older workers (renamed upstream in 0.40; the aliases will eventually go)
 
 ## Upstream sync
+
 - `backup/thumbfast-upstream.lua` in the mpv-config repo is the verified upstream copy (kept out of its `scripts/` dir, since mpv attempts to load every file there)
 - Check https://github.com/po5/thumbfast for updates
 - Local modifications: Jellyfin Trickplay support (the Trickplay section) plus
@@ -59,6 +65,7 @@
   The worker's demuxer args are otherwise upstream's, unchanged
 
 ## Releases
+
 Every change to the script gets a release. The mpv-config vendor and
 standalone users pin these.
 
@@ -82,6 +89,7 @@ standalone users pin these.
 - Semantic versioning: patch for fixes, minor for features, major for breaking changes
 
 ## Related projects
+
 - https://github.com/po5/thumbfast: original thumbnailer
 - https://github.com/MrGameVlogger/jf-mpv-osc: Jellyfin-styled OSC (uses thumbfast; this script provides its seek previews)
 - https://github.com/MrGameVlogger/jellyfin-mpv-play: Jellyfin client for mpv
