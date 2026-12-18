@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.1] - 2026-12-18
+
+### Fixed
+
+- Jellyfin API requests are authenticated again on Windows. The auth header
+  used to travel via curl's stdin config (`-K -`) through mpv's `stdin_data`,
+  which never reaches the child process on this platform: curl read an empty
+  config, sent no `Authorization` header, and every request came back 401
+  with curl exiting 0 and an empty body. The only sign was "Failed to get
+  Jellyfin user ID" and decode-based thumbnails for the rest of the session.
+  The config now goes to a temp file (`thumbfast-jellyfin-auth.conf`) that
+  curl reads with `-K`, which keeps the token out of the process list. The
+  file is removed on a graceful quit; a force-killed player (client stop
+  paths use `taskkill /T /F`) leaves it behind until the next session
+  overwrites it
+- The user-ID lookup retries three times, two seconds apart, before giving
+  up, and logs what the calls returned when it does. The log now separates a
+  transient network blip from a misconfigured server
+
 ## [1.3.0] - 2026-12-16
 
 ### Added
