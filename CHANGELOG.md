@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.2] - 2026-12-18
+
+### Removed
+
+- The unused `stdin_data` plumbing in `run_subprocess`. Nothing passed it
+  after the v1.3.1 auth fix, and passing it would fail silently on Windows,
+  where mpv never delivers `stdin_data` to the child process. Feed children
+  via args or files instead
+
 ## [1.3.1] - 2026-12-18
 
 ### Fixed
